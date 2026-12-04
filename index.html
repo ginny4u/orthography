@@ -1342,12 +1342,12 @@ function answerSiot(q, btn){
   afterAnswer(ok, q, head+whyLine(it));
   if(!ok) sess.res[sess.res.length-1].chosen = it.o;
 }
-// 직접 띄어쓰기: 문장을 다 붙여서 보여 주고 띄울 자리를 누름. 채점은 문제 낱말 자리(앞뒤 경계 포함)만 — 다른 자리는 붙여 써도 되는 경우가 있어서
+// 직접 띄어쓰기: 문장을 다 붙여서 보여 주고 띄울 자리를 누름. 채점은 밑줄 친 문제 낱말 안쪽 자리만(앞뒤 경계는 안 봄 — 화면 안내대로. 모든 문항이 맞는 표기와 틀린 표기가 낱말 안쪽에서만 다름)
 function spaceInfo(it){
   const i=it.s.indexOf('□'), full=it.s.replace('□', it.o), ch=[], truth={}; let n=0;
   for(const c of full){ if(/\s/.test(c)){ if(n) truth[n]=1; } else { ch.push(c); n++; } }
   const cs=[...noSp(it.s.slice(0,i))].length, ce=cs+[...noSp(it.o)].length;
-  return {full, ch, truth, cs, ce, a:Math.max(1,cs), b:Math.min(ch.length-1, ce)};   // cs~ce: 문제 낱말 글자 자리, a~b: 채점하는 틈 번호(틈 g = g-1번째와 g번째 글자 사이)
+  return {full, ch, truth, cs, ce, a:cs+1, b:ce-1};   // cs~ce: 문제 낱말 글자 자리, a~b: 채점하는 틈 번호(틈 g = g-1번째와 g번째 글자 사이, 밑줄 안쪽만)
 }
 function answerSpace(q){
   const it=q.it, sp=spaceInfo(it), on={}; app.querySelectorAll('.gp.on').forEach(b=>{ on[+b.dataset.g]=1; });
